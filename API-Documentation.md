@@ -4,7 +4,7 @@ API ini memberikan fungsionalitas untuk mengelola pengguna (registrasi, login, l
 
 ### Base URL
 Semua rute API diakses melalui:  
-[Web Api Cakrawidia](https://cakrawidia-4ae06d46343e.herokuapp.com/)
+http://localhost:8000
 
 ### Authentication
 API ini menggunakan **JWT** (JSON Web Token) untuk autentikasi. Setiap kali pengguna ingin mengakses data yang dilindungi, mereka perlu mengirimkan token yang valid di header permintaan HTTP mereka.
