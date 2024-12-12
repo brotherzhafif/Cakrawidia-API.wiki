@@ -298,6 +298,69 @@ API ini menggunakan **JWT** (JSON Web Token) untuk autentikasi. Setiap kali peng
 - **Method**: `DELETE`
 - **Description**: Menghapus like yang telah diberikan.
 
+### 5. **User Profile**
+
+#### a. Get Authenticated User (api/me)
+- **URL**: `/api/me`
+- **Method**: `GET`
+- **Description**: Mendapatkan informasi pengguna yang sedang login berdasarkan token JWT yang diberikan.
+- **Authentication**: Token JWT diperlukan di header `Authorization`.
+- **Response**:
+    ```json
+    {
+        "id": 1,
+        "name": "John Doe",
+        "email": "johndoe@example.com"
+    }
+    ```
+- **Status Codes**:
+    - `200 OK` - Pengguna berhasil ditemukan
+    - `401 Unauthorized` - Token tidak valid atau tidak ada
+
+### 6. **Users**
+
+#### a. Get All Users (api/users)
+- **URL**: `/api/users`
+- **Method**: `GET`
+- **Description**: Mendapatkan daftar semua pengguna yang terdaftar di sistem.
+- **Authentication**: Token JWT diperlukan di header `Authorization`.
+- **Response**:
+    ```json
+    [
+        {
+            "id": 1,
+            "name": "John Doe",
+            "email": "johndoe@example.com"
+        },
+        {
+            "id": 2,
+            "name": "Jane Smith",
+            "email": "janesmith@example.com"
+        }
+    ]
+    ```
+- **Status Codes**:
+    - `200 OK` - Daftar pengguna berhasil diambil
+    - `401 Unauthorized` - Token tidak valid atau tidak ada
+
+#### b. Get Single User (api/users/{id})
+- **URL**: `/api/users/{id}`
+- **Method**: `GET`
+- **Description**: Mendapatkan detail informasi pengguna berdasarkan ID.
+- **Authentication**: Token JWT diperlukan di header `Authorization`.
+- **Response**:
+    ```json
+    {
+        "id": 1,
+        "name": "John Doe",
+        "email": "johndoe@example.com"
+    }
+    ```
+- **Status Codes**:
+    - `200 OK` - Pengguna berhasil ditemukan
+    - `404 Not Found` - Pengguna tidak ditemukan
+    - `401 Unauthorized` - Token tidak valid atau tidak ada
+
 ---
 
 ## Error Handling
