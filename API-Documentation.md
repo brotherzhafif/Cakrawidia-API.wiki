@@ -316,6 +316,104 @@ API ini menggunakan **JWT** (JSON Web Token) untuk autentikasi. Setiap kali peng
 - **Status Codes**:
     - `200 OK` - Pengguna berhasil ditemukan
     - `401 Unauthorized` - Token tidak valid atau tidak ada
+**User Profile Management Documentation**  
+
+### a. Update Authenticated User Profile (api/me)  
+**URL**: `/api/me`  
+**Method**: `PUT`  
+**Description**: Mengupdate informasi profil pengguna yang sedang login. Hanya data yang disediakan dalam permintaan akan diperbarui.  
+**Authentication**: Token JWT diperlukan di header `Authorization`.  
+
+#### Request Body:
+```json
+{
+    "username": "new_username",
+    "email": "new_email@example.com",
+    "password": "newpassword",
+    "password_confirmation": "newpassword"
+}
+```
+
+#### Validation Rules:
+- `username`: String, maksimum 255 karakter, harus unik di database kecuali untuk pengguna yang sedang login.  
+- `email`: Format email yang valid, maksimum 255 karakter, harus unik di database kecuali untuk pengguna yang sedang login.  
+- `password`: Minimum 6 karakter, harus dikonfirmasi dengan `password_confirmation`.
+
+#### Response:  
+**Success (200 OK)**  
+```json
+{
+    "message": "Profile updated successfully",
+    "user": {
+        "id": 1,
+        "username": "new_username",
+        "email": "new_email@example.com"
+    }
+}
+```
+
+**Error (Validation)**  
+Status: `422 Unprocessable Entity`  
+```json
+{
+    "errors": {
+        "email": ["The email has already been taken."],
+        "password": ["The password confirmation does not match."]
+    }
+}
+```
+
+**Error (Unauthorized)**  
+Status: `401 Unauthorized`  
+```json
+{
+    "message": "Unauthenticated."
+}
+```
+
+---
+
+### b. Delete Authenticated User Account (api/me)  
+**URL**: `/api/me`  
+**Method**: `DELETE`  
+**Description**: Menghapus akun pengguna yang sedang login setelah memverifikasi password.  
+**Authentication**: Token JWT diperlukan di header `Authorization`.  
+
+#### Request Body:
+```json
+{
+    "password": "currentpassword"
+}
+```
+
+#### Validation Rules:
+- `password`: Diperlukan, harus cocok dengan password pengguna saat ini.
+
+#### Response:  
+**Success (200 OK)**  
+```json
+{
+    "message": "Account deleted successfully"
+}
+```
+
+**Error (Validation)**  
+Status: `422 Unprocessable Entity`  
+```json
+{
+    "errors": {
+        "password": ["Password yang Anda masukkan salah."]
+    }
+}
+```
+
+**Error (Unauthorized)**  
+Status: `401 Unauthorized`  
+```json
+{
+    "message": "Unauthenticated."
+}
+```
 
 ### 6. **Users**
 
